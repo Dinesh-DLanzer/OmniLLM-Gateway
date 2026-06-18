@@ -5,6 +5,7 @@
 
 # Generated config
 config.yaml
+config_copy.yaml
 
 # Python
 __pycache__/
