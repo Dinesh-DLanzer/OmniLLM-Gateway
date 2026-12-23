@@ -29,6 +29,10 @@
 
 ---
 
+> **Security Notice:** Never expose port `4000` directly to the public internet or run with a placeholder master key. `docker-compose.yml` binds strictly to `127.0.0.1:4000` and requires strong `LITELLM_MASTER_KEY` and `POSTGRES_PASSWORD` values in `.env`. Place the gateway behind a TLS reverse proxy, VPN, or private VPC network in production.
+
+
+
 # 📖 Overview
 
 OmniLLM Gateway is an intelligent orchestration layer built on top of LiteLLM that automatically:
@@ -395,7 +399,7 @@ containing only validated working models.
 import openai
 
 openai.api_base = "http://localhost:4000"
-openai.api_key = "litellm-master-key"
+openai.api_key = "<YOUR_LITELLM_MASTER_KEY>"
 
 response = openai.ChatCompletion.create(
     model="groq/llama-3.3-70b-versatile",
@@ -413,7 +417,7 @@ print(response.choices[0].message.content)
 
 ```bash
 curl http://localhost:4000/v1/chat/completions \
-  -H "Authorization: Bearer litellm-master-key" \
+  -H "Authorization: Bearer <YOUR_LITELLM_MASTER_KEY>" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "openrouter/deepseek-r1",
@@ -432,7 +436,7 @@ curl http://localhost:4000/v1/chat/completions \
 
 ```bash
 export ANTHROPIC_BASE_URL="http://localhost:4000"
-export ANTHROPIC_AUTH_TOKEN="litellm-master-key"
+export ANTHROPIC_AUTH_TOKEN="<YOUR_LITELLM_MASTER_KEY>"
 
 claude --model "groq/llama-3.3-70b-versatile"
 ```
@@ -448,7 +452,7 @@ Base URL:
 http://localhost:4000
 
 API Key:
-litellm-master-key
+<YOUR_LITELLM_MASTER_KEY>
 ```
 
 ---
@@ -541,7 +545,7 @@ Default credentials:
 
 ```text
 Username: admin
-Password: litellm-master-key
+Password: <YOUR_LITELLM_MASTER_KEY>
 ```
 
 ---
