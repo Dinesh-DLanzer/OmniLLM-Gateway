@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: litellm
-      POSTGRES_PASSWORD: litellm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a strong POSTGRES_PASSWORD in .env}
       POSTGRES_DB: litellm
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -37,15 +37,15 @@ services:
     container_name: litellm_proxy
     restart: unless-stopped
     ports:
-      - "4000:4000"
+      - "127.0.0.1:4000:4000"
     volumes:
       - ./config.yaml:/app/config.yaml:ro
       - ./providers:/app/providers:ro
       - ./.env:/app/.env:ro
     environment:
       # Core settings
-      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-litellm-master-key}
-      DATABASE_URL: postgresql://litellm:litellm@postgres:5432/litellm
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Set a strong LITELLM_MASTER_KEY in .env}
+      DATABASE_URL: postgresql://litellm:${POSTGRES_PASSWORD:?Set a strong POSTGRES_PASSWORD in .env}@postgres:5432/litellm
       REDIS_HOST: redis
       REDIS_PORT: 6379
       STORE_MODEL_IN_DB: False # Use config.yaml, not database
